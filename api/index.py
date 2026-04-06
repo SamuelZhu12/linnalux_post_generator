@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import sys
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def health() -> dict[str, str]:
 
 @app.post("/generate")
 @app.post("/api/generate")
-async def generate(excel: UploadFile = File(...)) -> Response:
+async def generate(excel: UploadFile = File(...), template: str = Form("classic")) -> Response:
     filename = excel.filename or ""
     if not filename.lower().endswith(".xlsx"):
         raise HTTPException(status_code=400, detail="Please upload an .xlsx file.")
@@ -46,7 +46,7 @@ async def generate(excel: UploadFile = File(...)) -> Response:
         excel_path.write_bytes(file_bytes)
 
         try:
-            create_poster(excel_path, poster_path)
+            create_poster(excel_path, poster_path, template=template)
         except Exception as exc:
             raise HTTPException(status_code=400, detail=f"Poster generation failed: {exc}") from exc
 

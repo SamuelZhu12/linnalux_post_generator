@@ -70,6 +70,16 @@ NAME_FONT = load_font("body", 26)
 BODY_FONT = load_font("body", 22)
 PRICE_FONT = load_font("body", 24)
 LOGO_FONT = load_font("brand", 40)
+EDITORIAL_TITLE_FONT = load_font("body", 30)
+EDITORIAL_META_FONT = load_font("body", 20)
+EDITORIAL_DETAIL_FONT = load_font("body", 16)
+EDITORIAL_HERO_FONT = load_font("title", 88)
+COLUMN_SECTION_FONT = load_font("brand", 26)
+COLUMN_SUBTITLE_FONT = load_font("title", 48)
+COLUMN_DETAIL_FONT = load_font("body", 23)
+COLUMN_STYLE_FONT = load_font("body", 30)
+COLUMN_META_FONT = load_font("body", 22)
+COLUMN_PRICE_FONT = load_font("brand", 26)
 
 
 def text_height(font: ImageFont.ImageFont, text: str) -> int:
@@ -274,7 +284,282 @@ def poster_height(grouped_rows: dict[str, list[dict[str, str]]]) -> int:
     return total
 
 
-def create_poster(excel_path: Path, output_path: Path) -> Path:
+def draw_brand_header(
+    draw: ImageDraw.ImageDraw,
+    *,
+    brand_text: str = "Linna Luxury",
+    title_text: str = "New Arrival List",
+    top_y: int = 84,
+    rule_color: str = "#2f2c26",
+    brand_fill: str = "#26231f",
+    title_fill: str = "#1c1b19",
+    line_width: int = 2,
+) -> int:
+    draw.text((PADDING_X, top_y), brand_text, font=LOGO_FONT, fill=brand_fill)
+    title_y = top_y + text_height(LOGO_FONT, "A") + 18
+    draw.text((PADDING_X, title_y), title_text, font=EDITORIAL_HERO_FONT, fill=title_fill)
+    rule_y = title_y + text_height(EDITORIAL_HERO_FONT, "A") + 60
+    draw.line((PADDING_X, rule_y, CANVAS_WIDTH - PADDING_X, rule_y), fill=rule_color, width=line_width)
+    return rule_y + 34
+
+
+def make_editorial_background(width: int, height: int) -> Image.Image:
+    base = Image.new("RGB", (width, height), ImageColor.getrgb("#ede9df"))
+    draw = ImageDraw.Draw(base)
+    draw.rectangle((48, 28, width - 48, height - 28), outline=ImageColor.getrgb("#5d5549"), width=2)
+    draw.rectangle((86, 72, width - 86, height - 72), outline=ImageColor.getrgb("#cfc7b8"), width=1)
+    return base
+
+
+def editorial_grid_metrics(count: int) -> tuple[int, int, int, int]:
+    columns = 3
+    card_width = 400
+    image_size = 366
+    row_gap = 52
+    header_height = 280
+    footer_height = 80
+    rows = max(1, (count + columns - 1) // columns)
+    card_height = 48 + image_size + 182
+    height = 92 + header_height + rows * card_height + (rows - 1) * row_gap + footer_height
+    return columns, card_width, image_size, height
+
+
+def draw_editorial_card(
+    draw: ImageDraw.ImageDraw,
+    canvas: Image.Image,
+    row: dict[str, str],
+    x: int,
+    y: int,
+    card_width: int,
+    image_size: int,
+    base_dir: Path,
+) -> None:
+    title = (row["品牌名"] or row["款式名称"] or "NEW ARRIVAL").upper()
+    title_lines = wrap_text(title, EDITORIAL_TITLE_FONT, card_width)
+    current_y = y
+    for line in title_lines[:2]:
+        draw.text((x, current_y), line, font=EDITORIAL_TITLE_FONT, fill="#151515")
+        current_y += text_height(EDITORIAL_TITLE_FONT, line) + 4
+
+    rule_y = current_y + 10
+    draw.line((x, rule_y, x + card_width, rule_y), fill="#1e1e1e", width=2)
+
+    image_top = rule_y + 26
+    image_box = (x, image_top, x + image_size, image_top + image_size)
+    image_bg = Image.new("RGB", (image_size, image_size), ImageColor.getrgb("#f3eee4"))
+    texture = Image.effect_noise((image_size, image_size), 8).convert("L")
+    texture = ImageOps.colorize(texture, black="#ddd5c7", white="#fcf8f1")
+    image_bg = Image.blend(image_bg, texture, 0.18)
+    canvas.paste(image_bg, (x, image_top))
+
+    try:
+        source = load_image_from_source(row["图片路径"], base_dir)
+    except Exception:
+        source = None
+
+    if source:
+        with source:
+            product = crop_to_fill(source, image_size - 44, image_size - 44)
+            shadow = Image.new("RGBA", (image_size - 20, image_size - 8), (0, 0, 0, 0))
+            shadow_draw = ImageDraw.Draw(shadow)
+            shadow_draw.ellipse((80, image_size - 88, image_size - 110, image_size - 48), fill=(0, 0, 0, 38))
+            canvas.paste(shadow, (x + 10, image_top + 4), shadow)
+            canvas.paste(product, (x + 22, image_top + 22))
+    else:
+        draw.rectangle(image_box, outline="#b6ad9e", width=2)
+        draw.multiline_text(
+            (x + image_size // 2, image_top + image_size // 2 - 18),
+            "IMAGE\nNOT FOUND",
+            font=EDITORIAL_META_FONT,
+            fill="#7e7466",
+            anchor="mm",
+            align="center",
+            spacing=8,
+        )
+
+    meta_y = image_top + image_size + 18
+    left_meta = row["款式名称"] or row["品牌名"]
+    right_meta = row["批发价"]
+    if left_meta:
+        draw.text((x, meta_y), left_meta, font=EDITORIAL_META_FONT, fill="#2d2d2d")
+    if right_meta:
+        right_width = int(PRICE_FONT.getlength(right_meta))
+        draw.text((x + card_width - right_width, meta_y - 2), right_meta, font=PRICE_FONT, fill=GOLD)
+
+    color_y = meta_y + text_height(EDITORIAL_META_FONT, "A") + 6
+    color_text = row["颜色"]
+    if color_text:
+        draw.text((x, color_y), color_text, font=EDITORIAL_DETAIL_FONT, fill="#7a7266")
+
+    details = [
+        ("SIZE", row["Size"]),
+        ("LEATHER", row["Leather / 材质"]),
+        ("HARDWARE", row["扣件颜色"]),
+        ("CONDITION", row["成色"]),
+        ("SET", row["Set / 配件"]),
+        ("SERIAL", row["Serial / Stamp"]),
+        ("NOTES", row["备注"]),
+    ]
+    details = [(label, value) for label, value in details if value]
+    detail_y = color_y + text_height(EDITORIAL_DETAIL_FONT, "A") + 12
+    left_x = x
+    right_x = x + card_width // 2 + 10
+    row_step = 24
+
+    for index, (label, value) in enumerate(details):
+        detail_text = f"{label}: {value}"
+        target_x = left_x if index % 2 == 0 else right_x
+        target_y = detail_y + (index // 2) * row_step
+        max_width = card_width // 2 - 14
+        trimmed = detail_text
+        while EDITORIAL_DETAIL_FONT.getlength(trimmed) > max_width and len(trimmed) > 4:
+            trimmed = f"{trimmed[:-4]}..."
+        draw.text((target_x, target_y), trimmed, font=EDITORIAL_DETAIL_FONT, fill="#5e584e")
+
+
+def create_editorial_grid_poster(excel_path: Path, output_path: Path) -> Path:
+    rows = load_inventory_rows(excel_path)
+    rows.sort(key=lambda row: int(row["排序"] or 9999))
+
+    columns, card_width, image_size, canvas_height = editorial_grid_metrics(len(rows))
+    canvas = make_editorial_background(CANVAS_WIDTH, canvas_height)
+    draw = ImageDraw.Draw(canvas)
+
+    base_dir = ROOT
+    grid_top = draw_brand_header(draw)
+    column_gap = 64
+    row_gap = 52
+    start_x = (CANVAS_WIDTH - (columns * card_width + (columns - 1) * column_gap)) // 2
+    card_height = 48 + image_size + 182
+
+    for index, row in enumerate(rows):
+        grid_x = index % columns
+        grid_y = index // columns
+        x = start_x + grid_x * (card_width + column_gap)
+        y = grid_top + grid_y * (card_height + row_gap)
+        draw_editorial_card(draw, canvas, row, x, y, card_width, image_size, base_dir)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output_path, quality=95)
+    return output_path
+
+
+def column_template_metrics(count: int) -> tuple[int, int]:
+    columns = 2
+    rows = max(1, (count + columns - 1) // columns)
+    block_height = 486
+    total_height = 84 + 214 + rows * block_height + (rows - 1) * 18 + 68
+    return block_height, total_height
+
+
+def column_detail_lines(row: dict[str, str]) -> list[str]:
+    lines = [
+        f"Size: {row['Size']}",
+        f"Leather: {row['Leather / 材质']}",
+        f"Hardware: {row['扣件颜色']}",
+        f"Condition: {row['成色']}",
+        f"Set: {row['Set / 配件']}",
+    ]
+    if row["Serial / Stamp"]:
+        lines.append(f"Serial: {row['Serial / Stamp']}")
+    if row["备注"]:
+        lines.append(f"Notes: {row['备注']}")
+    return lines
+
+
+def draw_column_item(
+    draw: ImageDraw.ImageDraw,
+    canvas: Image.Image,
+    row: dict[str, str],
+    x: int,
+    y: int,
+    block_width: int,
+    base_dir: Path,
+) -> None:
+    icon_x = x
+    icon_y = y + 6
+    draw.rounded_rectangle((icon_x, icon_y, icon_x + 30, icon_y + 30), radius=7, outline="#8c8377", width=2)
+    draw.line((icon_x + 7, icon_y + 13, icon_x + 23, icon_y + 13), fill="#8c8377", width=2)
+    draw.line((icon_x + 9, icon_y + 8, icon_x + 21, icon_y + 8), fill="#8c8377", width=2)
+
+    brand_text = (row["品牌名"] or "BRAND").title()
+    brand_x = x + 48
+    draw.text((brand_x, y - 8), brand_text, font=COLUMN_SUBTITLE_FONT, fill="#2a261f")
+    brand_rule_y = y + text_height(COLUMN_SUBTITLE_FONT, "A") + 12
+    draw.line((brand_x, brand_rule_y, x + block_width, brand_rule_y), fill="#d7cebf", width=1)
+
+    style_y = brand_rule_y + 18
+    draw.text((x, style_y), row["款式名称"], font=COLUMN_STYLE_FONT, fill="#4f493f")
+    color_y = style_y + text_height(COLUMN_STYLE_FONT, "A") + 12
+    draw.text((x, color_y), row["颜色"], font=COLUMN_META_FONT, fill="#7a7266")
+
+    price_text = row["批发价"]
+    price_width = int(COLUMN_PRICE_FONT.getlength(price_text))
+    draw.text((x + block_width - price_width, style_y), price_text, font=COLUMN_PRICE_FONT, fill="#8f6c26")
+
+    image_top = color_y + text_height(COLUMN_META_FONT, "A") + 18
+    image_size = 264
+    image_bg = Image.new("RGB", (image_size, image_size), ImageColor.getrgb("#f2ecdf"))
+    texture = Image.effect_noise((image_size, image_size), 6).convert("L")
+    texture = ImageOps.colorize(texture, black="#dfd6c9", white="#fbf7f1")
+    canvas.paste(Image.blend(image_bg, texture, 0.16), (x, image_top))
+
+    try:
+        source = load_image_from_source(row["图片路径"], base_dir)
+    except Exception:
+        source = None
+
+    if source:
+        with source:
+            thumb = crop_to_fill(source, image_size - 14, image_size - 14)
+            canvas.paste(thumb, (x + 7, image_top + 7))
+    else:
+        draw.rectangle((x, image_top, x + image_size, image_top + image_size), outline="#b8ae9f", width=2)
+
+    line_x = x + image_size + 22
+    line_y = image_top
+    max_text_width = block_width - image_size - 24
+    detail_line_height = text_height(COLUMN_META_FONT, "Ag") + 6
+    detail_group_gap = 4
+
+    for raw_line in column_detail_lines(row):
+        bullet = f"• {raw_line}"
+        wrapped = wrap_text(bullet, COLUMN_META_FONT, max_text_width)
+        for wrapped_line in wrapped[:2]:
+            draw.text((line_x, line_y), wrapped_line, font=COLUMN_META_FONT, fill="#4c473f")
+            line_y += detail_line_height
+        line_y += detail_group_gap
+
+
+def create_editorial_columns_poster(excel_path: Path, output_path: Path) -> Path:
+    rows = load_inventory_rows(excel_path)
+    rows.sort(key=lambda row: int(row["排序"] or 9999))
+
+    block_height, canvas_height = column_template_metrics(len(rows))
+    canvas = make_editorial_background(CANVAS_WIDTH, canvas_height)
+    draw = ImageDraw.Draw(canvas)
+
+    content_top = draw_brand_header(draw)
+    left_x = PADDING_X
+    column_width = (CANVAS_WIDTH - PADDING_X * 2 - 44) // 2
+    right_x = left_x + column_width + 44
+    divider_x = left_x + column_width + 22
+    draw.line((divider_x, content_top + 12, divider_x, canvas_height - 92), fill="#d1c7b8", width=2)
+
+    base_dir = ROOT
+    for index, row in enumerate(rows):
+        column_index = index % 2
+        row_index = index // 2
+        x = left_x if column_index == 0 else right_x
+        y = content_top + row_index * (block_height + 20)
+        draw_column_item(draw, canvas, row, x, y, column_width, base_dir)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output_path, quality=95)
+    return output_path
+
+
+def create_classic_poster(excel_path: Path, output_path: Path) -> Path:
     rows = load_inventory_rows(excel_path)
     rows.sort(key=lambda row: int(row["排序"] or 9999))
 
@@ -301,16 +586,30 @@ def create_poster(excel_path: Path, output_path: Path) -> Path:
     return output_path
 
 
+POSTER_CREATORS = {
+    "classic": create_classic_poster,
+    "editorial-grid": create_editorial_grid_poster,
+    "editorial-columns": create_editorial_columns_poster,
+}
+
+
+def create_poster(excel_path: Path, output_path: Path, template: str = "classic") -> Path:
+    if template not in POSTER_CREATORS:
+        raise ValueError(f"Unsupported poster template: {template}")
+    return POSTER_CREATORS[template](excel_path, output_path)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a luxury style poster JPG from an inventory Excel file.")
     parser.add_argument("--excel", type=Path, default=DEFAULT_XLSX, help="Path to the source Excel file.")
     parser.add_argument("--output", type=Path, default=OUTPUT_DIR / "new_arrival_poster.jpg", help="Path to the output JPG.")
+    parser.add_argument("--template", choices=sorted(POSTER_CREATORS.keys()), default="classic", help="Poster template style.")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    poster_path = create_poster(args.excel.resolve(), args.output.resolve())
+    poster_path = create_poster(args.excel.resolve(), args.output.resolve(), template=args.template)
     print(f"Poster created: {poster_path}")
 
 

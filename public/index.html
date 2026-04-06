@@ -12,7 +12,7 @@
         <p class="eyebrow">Vercel App</p>
         <h1>Excel 一键生成二奢海报</h1>
         <p class="intro">
-          上传库存 Excel，自动生成与你当前模板风格一致的 JPG 海报。
+          上传库存 Excel，选择不同图片模板，自动生成对应风格的 JPG 海报。
           Excel 中的 <code>图片路径</code> 建议填写公网图片 URL；本地部署时也支持相对图片路径。
         </p>
         <div class="hero-actions">
@@ -22,6 +22,37 @@
 
       <section class="panel">
         <form id="upload-form" class="upload-form">
+          <div class="template-picker">
+            <div class="field-label">海报样式</div>
+            <div class="template-options">
+              <label class="template-card">
+                <input type="radio" name="template" value="classic" checked />
+                <img src="/template_classic_preview.jpg" alt="经典模板预览" />
+                <span class="template-card-title">经典二奢清单</span>
+                <span class="template-card-desc">品牌分组</span>
+              </label>
+              <label class="template-card">
+                <input type="radio" name="template" value="editorial-grid" />
+                <img src="/template_editorial_grid_preview.jpg" alt="编辑感网格模板预览" />
+                <span class="template-card-title">编辑感礼品格</span>
+                <span class="template-card-desc">留白网格</span>
+              </label>
+              <label class="template-card">
+                <input type="radio" name="template" value="editorial-columns" />
+                <img src="/template_editorial_columns_preview.jpg" alt="双栏清单模板预览" />
+                <span class="template-card-title">双栏清单</span>
+                <span class="template-card-desc">杂志双栏</span>
+              </label>
+            </div>
+            <label class="template-select-row">
+              <span>图片模板选择栏</span>
+              <select id="template-select" name="template-select">
+                <option value="classic">经典二奢清单</option>
+                <option value="editorial-grid">编辑感礼品格</option>
+                <option value="editorial-columns">双栏清单</option>
+              </select>
+            </label>
+          </div>
           <label class="dropzone" for="excel">
             <input id="excel" name="excel" type="file" accept=".xlsx" required />
             <span class="dropzone-title">选择或拖入 Excel 文件</span>

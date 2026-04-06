@@ -5,12 +5,41 @@ const resultEl = document.getElementById("result");
 const previewEl = document.getElementById("poster-preview");
 const downloadLinkEl = document.getElementById("download-link");
 const submitBtn = document.getElementById("submit-btn");
+const templateInputs = Array.from(document.querySelectorAll('input[name="template"]'));
+const templateSelect = document.getElementById("template-select");
 
 let currentObjectUrl = null;
 
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.style.color = isError ? "#9a3e2b" : "";
+}
+
+function getSelectedTemplate() {
+  return templateInputs.find((input) => input.checked)?.value || "classic";
+}
+
+function syncTemplateSelection(template) {
+  templateInputs.forEach((input) => {
+    input.checked = input.value === template;
+  });
+  if (templateSelect) {
+    templateSelect.value = template;
+  }
+}
+
+templateInputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    if (input.checked) {
+      syncTemplateSelection(input.value);
+    }
+  });
+});
+
+if (templateSelect) {
+  templateSelect.addEventListener("change", (event) => {
+    syncTemplateSelection(event.target.value);
+  });
 }
 
 form.addEventListener("submit", async (event) => {
@@ -24,6 +53,7 @@ form.addEventListener("submit", async (event) => {
 
   const formData = new FormData();
   formData.append("excel", file);
+  formData.append("template", getSelectedTemplate());
 
   submitBtn.disabled = true;
   submitBtn.textContent = "生成中...";
