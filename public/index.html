@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Poster Generator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Vercel App</p>
+        <h1>Excel 一键生成二奢海报</h1>
+        <p class="intro">
+          上传库存 Excel，自动生成与你当前模板风格一致的 JPG 海报。
+          Excel 中的 <code>图片路径</code> 建议填写公网图片 URL；本地部署时也支持相对图片路径。
+        </p>
+        <div class="hero-actions">
+          <a class="ghost-btn" href="/new_arrival_inventory.xlsx">下载示例 Excel</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="upload-form" class="upload-form">
+          <label class="dropzone" for="excel">
+            <input id="excel" name="excel" type="file" accept=".xlsx" required />
+            <span class="dropzone-title">选择或拖入 Excel 文件</span>
+            <span class="dropzone-subtitle">支持 `.xlsx`，字段包含品牌名、款式名称、Size、Leather、图片路径等</span>
+          </label>
+          <button id="submit-btn" type="submit" class="primary-btn">生成海报</button>
+        </form>
+        <p id="status" class="status">准备就绪</p>
+      </section>
+
+      <section id="result" class="result hidden">
+        <div class="result-header">
+          <h2>生成结果</h2>
+          <a id="download-link" class="primary-btn" download="luxury-poster.jpg">下载 JPG</a>
+        </div>
+        <img id="poster-preview" alt="Poster preview" />
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <dimension ref="A1:D19"/>
+  <sheetViews><sheetView workbookViewId="0"/></sheetViews>
+  <sheetFormatPr defaultRowHeight="15"/>
+  <cols>
+    <col min="1" max="1" width="16" customWidth="1"/>
+    <col min="2" max="2" width="34" customWidth="1"/>
+    <col min="3" max="3" width="30" customWidth="1"/>
+    <col min="4" max="4" width="24" customWidth="1"/>
+  </cols>
+  <sheetData>
+    <row r="1" ht="26" customHeight="1"><c r="A1" t="inlineStr" s="1"><is><t>1、品牌</t></is></c><c r="B1" t="inlineStr" s="1"><is><t>2、款号</t></is></c><c r="C1" t="inlineStr" s="1"><is><t>3、价格区间（二奢市场行情价，港币）</t></is></c><c r="D1" t="inlineStr" s="1"><is><t>4、图片</t></is></c></row>
+    <row r="2" ht="110" customHeight="1"><c r="A2" t="inlineStr" s="2"><is><t>CHANEL</t></is></c><c r="B2" t="inlineStr" s="2"><is><t>A01112 / Classic 11.12 Medium</t></is></c><c r="C2" t="inlineStr" s="2"><is><t>HK$62,100 - HK$87,700</t></is></c><c r="D2" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="3" ht="110" customHeight="1"><c r="A3" t="inlineStr" s="2"><is><t>CHANEL</t></is></c><c r="B3" t="inlineStr" s="2"><is><t>AS1160 / Chanel 19 Handbag</t></is></c><c r="C3" t="inlineStr" s="2"><is><t>HK$32,800 - HK$53,100</t></is></c><c r="D3" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="4" ht="110" customHeight="1"><c r="A4" t="inlineStr" s="2"><is><t>Hermes</t></is></c><c r="B4" t="inlineStr" s="2"><is><t>Birkin 25</t></is></c><c r="C4" t="inlineStr" s="2"><is><t>HK$202,000 - HK$306,300</t></is></c><c r="D4" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="5" ht="110" customHeight="1"><c r="A5" t="inlineStr" s="2"><is><t>CHANEL</t></is></c><c r="B5" t="inlineStr" s="2"><is><t>AS3260 / Chanel 22 Small Handbag</t></is></c><c r="C5" t="inlineStr" s="2"><is><t>HK$36,500 - HK$41,000</t></is></c><c r="D5" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="6" ht="110" customHeight="1"><c r="A6" t="inlineStr" s="2"><is><t>Hermes</t></is></c><c r="B6" t="inlineStr" s="2"><is><t>Kelly Sellier 25</t></is></c><c r="C6" t="inlineStr" s="2"><is><t>HK$212,300 - HK$256,600</t></is></c><c r="D6" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="7" ht="110" customHeight="1"><c r="A7" t="inlineStr" s="2"><is><t>Dior</t></is></c><c r="B7" t="inlineStr" s="2"><is><t>M0565ONGE_M900 / Medium Lady Dior</t></is></c><c r="C7" t="inlineStr" s="2"><is><t>HK$28,100 - HK$35,400</t></is></c><c r="D7" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="8" ht="110" customHeight="1"><c r="A8" t="inlineStr" s="2"><is><t>Dior</t></is></c><c r="B8" t="inlineStr" s="2"><is><t>M0455CBAA_M900 / Saddle Bag</t></is></c><c r="C8" t="inlineStr" s="2"><is><t>HK$17,200 - HK$31,200</t></is></c><c r="D8" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="9" ht="110" customHeight="1"><c r="A9" t="inlineStr" s="2"><is><t>Dior</t></is></c><c r="B9" t="inlineStr" s="2"><is><t>M1324OWHP_M59U / Medium Dior Book Tote</t></is></c><c r="C9" t="inlineStr" s="2"><is><t>HK$14,500 - HK$23,400</t></is></c><c r="D9" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="10" ht="110" customHeight="1"><c r="A10" t="inlineStr" s="2"><is><t>Louis Vuitton</t></is></c><c r="B10" t="inlineStr" s="2"><is><t>M46987 / Neverfull MM</t></is></c><c r="C10" t="inlineStr" s="2"><is><t>HK$9,400 - HK$16,400</t></is></c><c r="D10" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="11" ht="110" customHeight="1"><c r="A11" t="inlineStr" s="2"><is><t>Louis Vuitton</t></is></c><c r="B11" t="inlineStr" s="2"><is><t>M46977 / Speedy Bandouliere 25</t></is></c><c r="C11" t="inlineStr" s="2"><is><t>HK$5,500 - HK$10,300</t></is></c><c r="D11" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="12" ht="110" customHeight="1"><c r="A12" t="inlineStr" s="2"><is><t>Louis Vuitton</t></is></c><c r="B12" t="inlineStr" s="2"><is><t>M45595 / OnTheGo MM</t></is></c><c r="C12" t="inlineStr" s="2"><is><t>HK$22,400 - HK$27,300</t></is></c><c r="D12" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="13" ht="110" customHeight="1"><c r="A13" t="inlineStr" s="2"><is><t>Prada</t></is></c><c r="B13" t="inlineStr" s="2"><is><t>1BH204 / Re-Edition 2005 Re-Nylon</t></is></c><c r="C13" t="inlineStr" s="2"><is><t>HK$6,600 - HK$13,500</t></is></c><c r="D13" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="14" ht="110" customHeight="1"><c r="A14" t="inlineStr" s="2"><is><t>Prada</t></is></c><c r="B14" t="inlineStr" s="2"><is><t>1BA863 / Galleria Medium Saffiano Leather Bag</t></is></c><c r="C14" t="inlineStr" s="2"><is><t>HK$6,300 - HK$13,700</t></is></c><c r="D14" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="15" ht="110" customHeight="1"><c r="A15" t="inlineStr" s="2"><is><t>Gucci</t></is></c><c r="B15" t="inlineStr" s="2"><is><t>636706 / Jackie 1961 Small Shoulder Bag</t></is></c><c r="C15" t="inlineStr" s="2"><is><t>HK$11,300 - HK$19,900</t></is></c><c r="D15" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="16" ht="110" customHeight="1"><c r="A16" t="inlineStr" s="2"><is><t>Saint Laurent</t></is></c><c r="B16" t="inlineStr" s="2"><is><t>577476 / Medium Loulou in Quilted Leather</t></is></c><c r="C16" t="inlineStr" s="2"><is><t>HK$10,500 - HK$18,700</t></is></c><c r="D16" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="17" ht="110" customHeight="1"><c r="A17" t="inlineStr" s="2"><is><t>Celine</t></is></c><c r="B17" t="inlineStr" s="2"><is><t>194143BF4 / Triomphe Shoulder Bag</t></is></c><c r="C17" t="inlineStr" s="2"><is><t>HK$13,900 - HK$22,600</t></is></c><c r="D17" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="18" ht="110" customHeight="1"><c r="A18" t="inlineStr" s="2"><is><t>Bottega Veneta</t></is></c><c r="B18" t="inlineStr" s="2"><is><t>766014 / Small Andiamo</t></is></c><c r="C18" t="inlineStr" s="2"><is><t>HK$22,300 - HK$32,000</t></is></c><c r="D18" t="inlineStr" s="2"><is><t></t></is></c></row>
+    <row r="19" ht="110" customHeight="1"><c r="A19" t="inlineStr" s="2"><is><t>Loewe</t></is></c><c r="B19" t="inlineStr" s="2"><is><t>A510P60X30 / Puzzle Bag Small</t></is></c><c r="C19" t="inlineStr" s="2"><is><t>HK$11,300 - HK$19,500</t></is></c><c r="D19" t="inlineStr" s="2"><is><t></t></is></c></row>
+  </sheetData>
+  <drawing r:id="rId1"/>
+</worksheet>

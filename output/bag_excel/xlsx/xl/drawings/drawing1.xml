@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>1</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>2</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="1" name="Picture 1"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId1" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>2</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>3</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="2" name="Picture 2"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId2" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>3</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>4</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="3" name="Picture 3"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId3" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="762000"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>4</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>5</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="4" name="Picture 4"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId4" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>5</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>6</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="5" name="Picture 5"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId5" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>6</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>7</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="6" name="Picture 6"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId6" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>7</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>8</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="7" name="Picture 7"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId7" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>8</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>9</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="8" name="Picture 8"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId8" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>9</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>10</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="9" name="Picture 9"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId9" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>10</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>11</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="10" name="Picture 10"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId10" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>11</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>12</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="11" name="Picture 11"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId11" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>12</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>13</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="12" name="Picture 12"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId12" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1066800" cy="1333500"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>13</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>14</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="13" name="Picture 13"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId13" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1066800" cy="1333500"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>14</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>15</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="14" name="Picture 14"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId14" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>15</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>16</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="15" name="Picture 15"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId15" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>16</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>17</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="16" name="Picture 16"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId16" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>17</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>18</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="17" name="Picture 17"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId17" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+<xdr:twoCellAnchor editAs="oneCell">
+  <xdr:from>
+    <xdr:col>3</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>18</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:from>
+  <xdr:to>
+    <xdr:col>4</xdr:col>
+    <xdr:colOff>9525</xdr:colOff>
+    <xdr:row>19</xdr:row>
+    <xdr:rowOff>9525</xdr:rowOff>
+  </xdr:to>
+  <xdr:pic>
+    <xdr:nvPicPr>
+      <xdr:cNvPr id="18" name="Picture 18"/>
+      <xdr:cNvPicPr/>
+    </xdr:nvPicPr>
+    <xdr:blipFill>
+      <a:blip r:embed="rId18" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>
+      <a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch>
+    </xdr:blipFill>
+    <xdr:spPr>
+      <a:xfrm xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+        <a:off x="0" y="0"/>
+        <a:ext cx="1333500" cy="885825"/>
+      </a:xfrm>
+      <a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"><a:avLst/></a:prstGeom>
+    </xdr:spPr>
+  </xdr:pic>
+  <xdr:clientData/>
+</xdr:twoCellAnchor>
+</xdr:wsDr>
