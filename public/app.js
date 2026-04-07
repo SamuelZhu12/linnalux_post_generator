@@ -1,5 +1,5 @@
 const form = document.getElementById("upload-form");
-const fileInput = document.getElementById("excel");
+const sheetUrlInput = document.getElementById("sheet-url");
 const statusEl = document.getElementById("status");
 const resultEl = document.getElementById("result");
 const previewEl = document.getElementById("poster-preview");
@@ -7,6 +7,7 @@ const downloadLinkEl = document.getElementById("download-link");
 const submitBtn = document.getElementById("submit-btn");
 const templateInputs = Array.from(document.querySelectorAll('input[name="template"]'));
 const templateSelect = document.getElementById("template-select");
+const GOOGLE_SHEET_URL_RE = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+/;
 
 let currentObjectUrl = null;
 
@@ -45,19 +46,23 @@ if (templateSelect) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const file = fileInput.files?.[0];
-  if (!file) {
-    setStatus("请先选择一个 Excel 文件。", true);
+  const sheetUrl = sheetUrlInput.value.trim();
+  if (!sheetUrl) {
+    setStatus("请先输入 Google Sheet 链接。", true);
+    return;
+  }
+  if (!GOOGLE_SHEET_URL_RE.test(sheetUrl)) {
+    setStatus("请输入有效的 Google Sheet 链接，格式应为 https://docs.google.com/spreadsheets/d/...", true);
     return;
   }
 
   const formData = new FormData();
-  formData.append("excel", file);
+  formData.append("sheet_url", sheetUrl);
   formData.append("template", getSelectedTemplate());
 
   submitBtn.disabled = true;
   submitBtn.textContent = "生成中...";
-  setStatus("正在上传 Excel 并生成海报，请稍候...");
+  setStatus("正在读取 Google Sheet 并生成海报，请稍候...");
 
   try {
     const response = await fetch("/api/generate", {

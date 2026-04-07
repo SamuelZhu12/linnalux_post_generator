@@ -10,13 +10,12 @@
     <main class="page">
       <section class="hero">
         <p class="eyebrow">Vercel App</p>
-        <h1>Excel 一键生成二奢海报</h1>
+        <h1>Google Sheet 一键生成二奢海报</h1>
         <p class="intro">
-          上传库存 Excel，选择不同图片模板，自动生成对应风格的 JPG 海报。
-          Excel 中的 <code>图片路径</code> 建议填写公网图片 URL；本地部署时也支持相对图片路径。
+          输入公开可访问的 Google Sheet 链接，系统会自动读取最左侧的最新 sheet、提取包包字段与嵌入图片，并生成对应风格的 JPG 海报。
         </p>
         <div class="hero-actions">
-          <a class="ghost-btn" href="/new_arrival_inventory.xlsx">下载示例 Excel</a>
+          <a class="ghost-btn" href="/new_arrival_inventory.xlsx">查看字段示例</a>
         </div>
       </section>
 
@@ -53,10 +52,11 @@
               </select>
             </label>
           </div>
-          <label class="dropzone" for="excel">
-            <input id="excel" name="excel" type="file" accept=".xlsx" required />
-            <span class="dropzone-title">选择或拖入 Excel 文件</span>
-            <span class="dropzone-subtitle">支持 `.xlsx`，字段包含品牌名、款式名称、Size、Leather、图片路径等</span>
+          <label class="sheet-input-group" for="sheet-url">
+            <span class="dropzone-title">粘贴 Google Sheet 链接</span>
+            <span class="dropzone-subtitle">系统会自动导出最左侧 sheet，并精准匹配其中的嵌入图片与包包字段</span>
+            <input id="sheet-url" name="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." required />
+            <span class="sheet-input-tip">默认读取最左侧工作表。请确保该 Google Sheet 已开启公开访问。</span>
           </label>
           <button id="submit-btn" type="submit" class="primary-btn">生成海报</button>
         </form>

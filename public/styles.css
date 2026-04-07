@@ -125,6 +125,7 @@ body {
   width: 100%;
   aspect-ratio: 5 / 6;
   object-fit: cover;
+  object-position: top center;
   border-radius: 10px;
   border: 1px solid rgba(159, 119, 41, 0.16);
 }
@@ -157,23 +158,30 @@ body {
   font: inherit;
 }
 
-.dropzone {
+.sheet-input-group {
   position: relative;
   display: grid;
   gap: 10px;
-  justify-items: center;
-  padding: 44px 24px;
-  border: 1.5px dashed rgba(159, 119, 41, 0.4);
+  padding: 24px;
+  border: 1px solid rgba(159, 119, 41, 0.24);
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(253,248,239,0.9));
-  cursor: pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(253,248,239,0.95));
 }
 
-.dropzone input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
+.sheet-input-group input {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(159, 119, 41, 0.24);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  font: inherit;
+}
+
+.sheet-input-tip {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .dropzone-title { font-size: 28px; }
@@ -266,7 +274,7 @@ code {
     border-radius: 20px;
   }
 
-  .dropzone {
+  .sheet-input-group {
     padding: 28px 16px;
   }
 

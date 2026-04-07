@@ -43,6 +43,15 @@ LOGO_IMAGE_CANDIDATES = [
     ROOT / "assets" / "logo" / "linna_luxury_logo.jpeg",
     ROOT / "assets" / "logo" / "linna_luxury_logo.webp",
 ]
+INSTAGRAM_HANDLE = "@LINNA_LUXURYHK"
+CONTACT_PHONE = "+852 9799 8726"
+FOOTER_HEIGHT = 300
+FOOTER_BOTTOM_SAFE = 84
+CLASSIC_FOOTER_EXTRA = 140
+INSTAGRAM_ICON_PNG_PATH = ROOT / "assets" / "logo" / "instagram.png"
+WHATSAPP_ICON_PNG_PATH = ROOT / "assets" / "logo" / "whatsapp.png"
+INSTAGRAM_ICON_PATH = ROOT / "assets" / "logo" / "instagram.svg"
+WHATSAPP_ICON_PATH = ROOT / "assets" / "logo" / "whatsapp.svg"
 
 
 def font_candidates() -> dict[str, list[str]]:
@@ -95,6 +104,9 @@ COLUMN_DETAIL_FONT = load_font("body", 23)
 COLUMN_STYLE_FONT = load_font("body", 24)
 COLUMN_META_FONT = load_font("body", 22)
 COLUMN_PRICE_FONT = load_font("brand", 26)
+CONTACT_TITLE_FONT = load_font("title", 44)
+CONTACT_PHONE_FONT = load_font("brand", 30)
+CONTACT_TEXT_FONT = CONTACT_PHONE_FONT
 
 
 def text_height(font: ImageFont.ImageFont, text: str) -> int:
@@ -388,7 +400,9 @@ def poster_height(grouped_rows: dict[str, list[dict[str, str]]]) -> int:
         total += text_height(BRAND_FONT, brand) + 12
         total += sum(item_height(row) for row in rows)
         total += SECTION_GAP
-    total += BOTTOM_PADDING
+    # Classic template has a long single-column flow; reserve extra footer space
+    # to prevent "CONTACT US" from overlapping the final item block.
+    total += BOTTOM_PADDING + FOOTER_HEIGHT + CLASSIC_FOOTER_EXTRA
     return total
 
 
@@ -421,6 +435,111 @@ def draw_brand_header(
     return rule_y + 34
 
 
+@lru_cache(maxsize=8)
+def load_contact_icon(name: str, size: int) -> Image.Image | None:
+    png_path = INSTAGRAM_ICON_PNG_PATH if name == "instagram" else WHATSAPP_ICON_PNG_PATH
+
+    if png_path.exists():
+        with Image.open(png_path) as source:
+            prepared = _trim_transparent_border(source.convert("RGBA"))
+        return ImageOps.contain(prepared, (size, size), Image.Resampling.LANCZOS)
+    return None
+
+
+def draw_contact_row(
+    draw: ImageDraw.ImageDraw,
+    canvas: Image.Image,
+    *,
+    x: int,
+    y: int,
+    width: int,
+    height: int,
+    icon_name: str,
+    text: str,
+    font: ImageFont.ImageFont = CONTACT_TEXT_FONT,
+) -> None:
+    text_fill = "#8f6f4d"
+
+    icon_box = height - 10
+    icon = load_contact_icon(icon_name, icon_box)
+    icon_width = icon.width if icon is not None else icon_box
+    gap = 14 if text else 0
+    row_left = x
+
+    icon_y = y + (height - icon_box) // 2
+    icon_x = row_left
+    if icon is not None:
+        icon_y = y + (height - icon.height) // 2
+        canvas.paste(icon, (icon_x, icon_y), icon)
+
+    text_x = icon_x + icon_width + gap
+    text_center_y = y + height // 2
+    draw.text((text_x, text_center_y), text, font=font, fill=text_fill, anchor="lm")
+
+
+def contact_block_width(icon_name: str, text: str, row_height: int, font: ImageFont.ImageFont) -> int:
+    icon_box = row_height - 10
+    icon = load_contact_icon(icon_name, icon_box)
+    icon_width = icon.width if icon is not None else icon_box
+    text_width = int(font.getlength(text))
+    gap = 14 if text else 0
+    return icon_width + gap + text_width
+
+
+def draw_contact_footer(
+    draw: ImageDraw.ImageDraw,
+    canvas: Image.Image,
+    canvas_height: int,
+    *,
+    bottom_safe: int = FOOTER_BOTTOM_SAFE,
+) -> None:
+    row_height = 56
+    pair_gap = 40
+    title_gap = 29
+    center_x = CANVAS_WIDTH // 2
+    bottom_anchor = canvas_height - bottom_safe
+    total_footer_height = (
+        text_height(CONTACT_TITLE_FONT, "A")
+        + title_gap
+        + row_height
+    )
+    footer_top = bottom_anchor - total_footer_height
+
+    title = "CONTACT US"
+    title_width = int(CONTACT_TITLE_FONT.getlength(title))
+    title_y = footer_top
+    draw.text((center_x - title_width // 2, title_y), title, font=CONTACT_TITLE_FONT, fill=DARK)
+
+    row_y = title_y + text_height(CONTACT_TITLE_FONT, "A") + title_gap
+    instagram_w = contact_block_width("instagram", INSTAGRAM_HANDLE, row_height, CONTACT_PHONE_FONT)
+    whatsapp_w = contact_block_width("whatsapp", CONTACT_PHONE, row_height, CONTACT_PHONE_FONT)
+    total_pair_width = instagram_w + pair_gap + whatsapp_w
+    pair_left = center_x - total_pair_width // 2
+
+    draw_contact_row(
+        draw,
+        canvas,
+        x=pair_left,
+        y=row_y,
+        width=instagram_w,
+        height=row_height,
+        icon_name="instagram",
+        text=INSTAGRAM_HANDLE,
+        font=CONTACT_PHONE_FONT,
+    )
+    draw_contact_row(
+        draw,
+        canvas,
+        x=pair_left + instagram_w + pair_gap,
+        y=row_y,
+        width=whatsapp_w,
+        height=row_height,
+        icon_name="whatsapp",
+        text=CONTACT_PHONE,
+        font=CONTACT_PHONE_FONT,
+    )
+
+
 def make_editorial_background(width: int, height: int) -> Image.Image:
     base = Image.new("RGB", (width, height), ImageColor.getrgb("#ede9df"))
     draw = ImageDraw.Draw(base)
@@ -435,7 +554,7 @@ def editorial_grid_metrics(count: int) -> tuple[int, int, int, int]:
     image_size = 366
     row_gap = 52
     header_height = 280
-    footer_height = 80
+    footer_height = FOOTER_HEIGHT
     rows = max(1, (count + columns - 1) // columns)
     card_height = 48 + image_size + 182
     height = 92 + header_height + rows * card_height + (rows - 1) * row_gap + footer_height
@@ -455,6 +574,35 @@ def editorial_detail_pairs(row: dict[str, str]) -> list[str]:
     return [f"{label}: {value}" for label, value in details if value]
 
 
+def limit_wrapped_lines(text: str, font: ImageFont.ImageFont, max_width: int, max_lines: int) -> list[str]:
+    lines = wrap_text(text, font, max_width)
+    if len(lines) <= max_lines:
+        return lines
+
+    trimmed = lines[:max_lines]
+    last = trimmed[-1]
+    while font.getlength(f"{last}...") > max_width and last:
+        last = last[:-1].rstrip()
+    trimmed[-1] = f"{last}..." if last else "..."
+    return trimmed
+
+
+def limit_bulleted_lines(text: str, font: ImageFont.ImageFont, max_width: int, max_lines: int) -> list[str]:
+    bullet = "• "
+    hanging = "  "
+    content_width = max(40, max_width - int(font.getlength(bullet)))
+    lines = wrap_text(text, font, content_width)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1]
+        while font.getlength(f"{last}...") > content_width and last:
+            last = last[:-1].rstrip()
+        lines[-1] = f"{last}..." if last else "..."
+    if not lines:
+        return []
+    return [f"{bullet}{lines[0]}"] + [f"{hanging}{line}" for line in lines[1:]]
+
+
 def estimate_editorial_card_height(row: dict[str, str], card_width: int, image_size: int) -> int:
     title = (row["品牌名"] or row["款式名称"] or "NEW ARRIVAL").upper()
     title_lines = wrap_text(title, EDITORIAL_TITLE_FONT, card_width)[:2]
@@ -470,12 +618,10 @@ def estimate_editorial_card_height(row: dict[str, str], card_width: int, image_s
 
     max_width = card_width // 2 - 14
     line_height = text_height(EDITORIAL_DETAIL_FONT, "Ag") + 4
+    slot_height = line_height * 2 + 8
     details = editorial_detail_pairs(row)
     for idx in range(0, len(details), 2):
-        left_wrapped = wrap_text(details[idx], EDITORIAL_DETAIL_FONT, max_width)
-        right_wrapped = wrap_text(details[idx + 1], EDITORIAL_DETAIL_FONT, max_width) if idx + 1 < len(details) else []
-        row_lines = max(len(left_wrapped), len(right_wrapped), 1)
-        line_y += row_lines * line_height + 4
+        line_y += slot_height
 
     return max(line_y + 8, image_top + image_size + 120)
 
@@ -542,8 +688,9 @@ def draw_editorial_card(
         for line in wrap_text(left_meta, EDITORIAL_META_FONT, left_meta_max_width)[:2]:
             draw.text((x, meta_y), line, font=EDITORIAL_META_FONT, fill="#2d2d2d")
             meta_y += text_height(EDITORIAL_META_FONT, line) + 2
+    price_y = image_top + image_size + 16
     if right_meta:
-        draw.text((x + card_width - price_width, meta_y - text_height(PRICE_FONT, "A") - 2), right_meta, font=PRICE_FONT, fill=GOLD)
+        draw.text((x + card_width - price_width, price_y), right_meta, font=PRICE_FONT, fill=GOLD)
 
     color_y = meta_y + 4
     color_text = row["颜色"]
@@ -556,23 +703,23 @@ def draw_editorial_card(
     right_x = x + card_width // 2 + 10
     max_width = card_width // 2 - 14
     line_height = text_height(EDITORIAL_DETAIL_FONT, "Ag") + 4
+    slot_height = line_height * 2 + 8
     line_y = detail_y
 
     for idx in range(0, len(details), 2):
-        left_wrapped = wrap_text(details[idx], EDITORIAL_DETAIL_FONT, max_width)
-        right_wrapped = wrap_text(details[idx + 1], EDITORIAL_DETAIL_FONT, max_width) if idx + 1 < len(details) else []
-        row_lines = max(len(left_wrapped), len(right_wrapped), 1)
+        left_wrapped = limit_bulleted_lines(details[idx], EDITORIAL_DETAIL_FONT, max_width, 2)
+        right_wrapped = limit_bulleted_lines(details[idx + 1], EDITORIAL_DETAIL_FONT, max_width, 2) if idx + 1 < len(details) else []
         for line_index, line in enumerate(left_wrapped):
             draw.text((left_x, line_y + line_index * line_height), line, font=EDITORIAL_DETAIL_FONT, fill="#5e584e")
         for line_index, line in enumerate(right_wrapped):
             draw.text((right_x, line_y + line_index * line_height), line, font=EDITORIAL_DETAIL_FONT, fill="#5e584e")
-        line_y += row_lines * line_height + 4
+        line_y += slot_height
 
     return line_y - y + 8
 
 
 def create_editorial_grid_poster(excel_path: Path, output_path: Path) -> Path:
-    rows = load_inventory_rows(excel_path)
+    rows = load_inventory_rows(excel_path, image_output_dir=output_path.parent / "_sheet_images")
     rows.sort(key=lambda row: int(row["排序"] or 9999))
 
     columns = 3
@@ -580,7 +727,7 @@ def create_editorial_grid_poster(excel_path: Path, output_path: Path) -> Path:
     image_size = 366
     column_gap = 64
     row_gap = 52
-    footer_height = 80
+    footer_height = FOOTER_HEIGHT
     base_dir = ROOT
 
     probe_canvas = make_editorial_background(CANVAS_WIDTH, 1400)
@@ -609,8 +756,9 @@ def create_editorial_grid_poster(excel_path: Path, output_path: Path) -> Path:
         y = grid_top + sum(row_heights[:grid_y]) + grid_y * row_gap
         draw_editorial_card(draw, canvas, row, x, y, card_width, image_size, base_dir)
 
+    draw_contact_footer(draw, canvas, canvas_height)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(output_path, quality=95)
+    canvas.save(output_path, quality=98, subsampling=0)
     return output_path
 
 
@@ -726,7 +874,7 @@ def draw_column_item(
 
 
 def create_editorial_columns_poster(excel_path: Path, output_path: Path) -> Path:
-    rows = load_inventory_rows(excel_path)
+    rows = load_inventory_rows(excel_path, image_output_dir=output_path.parent / "_sheet_images")
     rows.sort(key=lambda row: int(row["排序"] or 9999))
 
     probe_canvas = make_editorial_background(CANVAS_WIDTH, 1400)
@@ -747,13 +895,13 @@ def create_editorial_columns_poster(excel_path: Path, output_path: Path) -> Path
         right_h = estimate_column_item_height(right_row, column_width) if right_row else 420
         pair_heights.append(max(left_h, right_h))
 
-    canvas_height = int(content_top_probe + sum(pair_heights) + max(0, row_count - 1) * row_gap + 92)
+    canvas_height = int(content_top_probe + sum(pair_heights) + max(0, row_count - 1) * row_gap + FOOTER_HEIGHT)
     canvas = make_editorial_background(CANVAS_WIDTH, canvas_height)
     draw = ImageDraw.Draw(canvas)
     content_top = draw_brand_header(draw, canvas)
 
     divider_x = left_x + column_width + 22
-    draw.line((divider_x, content_top + 12, divider_x, canvas_height - 92), fill="#d1c7b8", width=2)
+    draw.line((divider_x, content_top + 12, divider_x, canvas_height - FOOTER_HEIGHT + 24), fill="#d1c7b8", width=2)
 
     base_dir = ROOT
     for index, row in enumerate(rows):
@@ -763,13 +911,14 @@ def create_editorial_columns_poster(excel_path: Path, output_path: Path) -> Path
         y = content_top + sum(pair_heights[:row_index]) + row_index * row_gap
         draw_column_item(draw, canvas, row, x, y, column_width, base_dir)
 
+    draw_contact_footer(draw, canvas, canvas_height)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(output_path, quality=95)
+    canvas.save(output_path, quality=98, subsampling=0)
     return output_path
 
 
 def create_classic_poster(excel_path: Path, output_path: Path) -> Path:
-    rows = load_inventory_rows(excel_path)
+    rows = load_inventory_rows(excel_path, image_output_dir=output_path.parent / "_sheet_images")
     rows.sort(key=lambda row: int(row["排序"] or 9999))
 
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -790,8 +939,9 @@ def create_classic_poster(excel_path: Path, output_path: Path) -> Path:
             y = draw_item(draw, canvas, row, y, base_dir)
         y += SECTION_GAP
 
+    draw_contact_footer(draw, canvas, canvas.height)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(output_path, quality=95)
+    canvas.save(output_path, quality=98, subsampling=0)
     return output_path
 
 

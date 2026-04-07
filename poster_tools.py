@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
+from urllib.request import Request, urlopen
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -12,6 +14,7 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "output" / "poster_assets"
 DEFAULT_XLSX = OUTPUT_DIR / "new_arrival_inventory.xlsx"
+GOOGLE_SHEET_ID_RE = re.compile(r"/spreadsheets/d/([a-zA-Z0-9-_]+)")
 
 
 @dataclass(frozen=True)
@@ -115,16 +118,55 @@ def create_sample_excel(path: Path = DEFAULT_XLSX, rows: Iterable[BagRow] = SAMP
     return path
 
 
-def load_inventory_rows(path: Path) -> list[dict[str, str]]:
+def extract_google_sheet_id(sheet_url: str) -> str:
+    match = GOOGLE_SHEET_ID_RE.search(sheet_url)
+    if not match:
+        raise ValueError("Invalid Google Sheet URL.")
+    return match.group(1)
+
+
+def download_google_sheet_xlsx(sheet_url: str, output_path: Path) -> Path:
+    sheet_id = extract_google_sheet_id(sheet_url)
+    export_url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=xlsx"
+    request = Request(export_url, headers={"User-Agent": "Mozilla/5.0"})
+    with urlopen(request, timeout=60) as response:
+        output_path.write_bytes(response.read())
+    return output_path
+
+
+def extract_sheet_images(sheet, image_output_dir: Path) -> dict[int, str]:
+    image_output_dir.mkdir(parents=True, exist_ok=True)
+    image_map: dict[int, str] = {}
+    for index, image in enumerate(getattr(sheet, "_images", []), start=1):
+        anchor = getattr(image, "anchor", None)
+        if not anchor or not hasattr(anchor, "_from"):
+            continue
+        row_index = anchor._from.row + 1
+        image_bytes = image._data()
+        image_format = (getattr(image, "format", "") or "png").lower()
+        suffix = ".jpg" if image_format in {"jpeg", "jpg"} else f".{image_format}"
+        image_path = image_output_dir / f"row_{row_index:04d}_{index:02d}{suffix}"
+        image_path.write_bytes(image_bytes)
+        image_map[row_index] = str(image_path)
+    return image_map
+
+
+def load_inventory_rows(path: Path, image_output_dir: Path | None = None) -> list[dict[str, str]]:
     workbook = load_workbook(path)
-    sheet = workbook.active
-    headers = [sheet.cell(row=1, column=index).value for index in range(1, len(COLUMNS) + 1)]
+    sheet = workbook.worksheets[0]
+    expected_headers = column_titles()
+    raw_headers = [sheet.cell(row=1, column=index).value for index in range(1, max(sheet.max_column, len(expected_headers)) + 1)]
+    headers = [str(header).strip() if header else "" for header in raw_headers]
+    image_map = extract_sheet_images(sheet, image_output_dir) if image_output_dir else {}
     rows: list[dict[str, str]] = []
     for row_index in range(2, sheet.max_row + 1):
-        row = {
-            header: str(sheet.cell(row=row_index, column=column_index).value or "").strip()
-            for column_index, header in enumerate(headers, start=1)
-        }
+        row: dict[str, str] = {header: "" for header in expected_headers}
+        for column_index, header in enumerate(headers, start=1):
+            if not header:
+                continue
+            row[header] = str(sheet.cell(row=row_index, column=column_index).value or "").strip()
+        if image_map.get(row_index):
+            row["图片路径"] = image_map[row_index]
         if not row["品牌名"] or not row["款式名称"]:
             continue
         rows.append(row)
@@ -133,4 +175,3 @@ def load_inventory_rows(path: Path) -> list[dict[str, str]]:
 
 def column_titles() -> list[str]:
     return [title for _, title in COLUMNS]
-
