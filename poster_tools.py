@@ -31,6 +31,7 @@ class BagRow:
     serial_or_stamp: str
     wholesale_price_hkd: str
     image_path: str
+    sold_out_status: str = ""
     notes: str = ""
 
 
@@ -69,6 +70,7 @@ COLUMNS = [
     ("serial_or_stamp", "Serial / Stamp"),
     ("wholesale_price_hkd", "批发价"),
     ("image_path", "图片路径"),
+    ("sold_out_status", "是否售罄"),
     ("notes", "备注"),
 ]
 
@@ -110,6 +112,7 @@ def create_sample_excel(path: Path = DEFAULT_XLSX, rows: Iterable[BagRow] = SAMP
         "K": 14,
         "L": 34,
         "M": 22,
+        "N": 22,
     }
     for column_letter, width in widths.items():
         sheet.column_dimensions[column_letter].width = width

@@ -44,7 +44,10 @@ vercel
 - `Serial / Stamp`
 - `批发价`
 - `图片路径`
+- `是否售罄`（填 `yes` 时海报对应商品会加售罄标识并置灰）
 - `备注`
+
+`new_arrival_inventory.xlsx` 默认已包含 `是否售罄` 列，无需使用单独的 demo 模板文件。
 
 ## 图片路径说明
 

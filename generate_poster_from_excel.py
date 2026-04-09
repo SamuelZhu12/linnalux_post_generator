@@ -52,6 +52,11 @@ INSTAGRAM_ICON_PNG_PATH = ROOT / "assets" / "logo" / "instagram.png"
 WHATSAPP_ICON_PNG_PATH = ROOT / "assets" / "logo" / "whatsapp.png"
 INSTAGRAM_ICON_PATH = ROOT / "assets" / "logo" / "instagram.svg"
 WHATSAPP_ICON_PATH = ROOT / "assets" / "logo" / "whatsapp.svg"
+SOLD_OUT_ICON_CANDIDATES = [
+    ROOT / "assets" / "logo" / "sold_out_black.png",
+    ROOT / "assets" / "logo" / "soud_out_black.png",
+]
+SOLD_OUT_OVERLAY_ALPHA = 74
 
 
 def font_candidates() -> dict[str, list[str]]:
@@ -183,6 +188,63 @@ def _resize_logo(logo: Image.Image, max_width: int, max_height: int) -> Image.Im
     scale = min(max_width / logo.width, max_height / logo.height)
     target_size = (max(1, int(logo.width * scale)), max(1, int(logo.height * scale)))
     return logo.resize(target_size, Image.Resampling.LANCZOS)
+
+
+def normalize_flag(value: str) -> str:
+    return (value or "").strip().lower().replace("_", " ").replace("-", " ")
+
+
+def is_sold_out(row: dict[str, str]) -> bool:
+    raw_value = row_get(
+        row,
+        "是否售罄",
+        contains=("是否售罄", "售罄", "sold out", "soldout"),
+    )
+    value = normalize_flag(raw_value)
+    return value in {"yes", "y", "true", "1", "sold", "sold out", "售罄", "是"}
+
+
+@lru_cache(maxsize=1)
+def _load_sold_out_icon() -> Image.Image | None:
+    for path in SOLD_OUT_ICON_CANDIDATES:
+        if not path.exists():
+            continue
+        try:
+            with Image.open(path) as source:
+                return _trim_transparent_border(source.convert("RGBA"))
+        except Exception:
+            continue
+    return None
+
+
+def apply_sold_out_cell_effect(
+    canvas: Image.Image,
+    box: tuple[int, int, int, int],
+    *,
+    badge_center_y_ratio: float = 0.5,
+) -> None:
+    left, top, right, bottom = box
+    if right <= left or bottom <= top:
+        return
+
+    width = right - left
+    height = bottom - top
+    overlay = Image.new("RGBA", (width, height), (192, 192, 192, SOLD_OUT_OVERLAY_ALPHA))
+    canvas.paste(overlay, (left, top), overlay)
+
+    icon = _load_sold_out_icon()
+    if icon is None:
+        return
+
+    icon_max_width = max(120, min(520, int(width * 0.50)))
+    icon_max_height = max(56, min(220, int(height * 0.34)))
+    badge = ImageOps.contain(icon, (icon_max_width, icon_max_height), Image.Resampling.LANCZOS)
+    clamped_ratio = max(0.0, min(1.0, badge_center_y_ratio))
+    badge_center_y = top + int(height * clamped_ratio)
+    badge_x = left + (width - badge.width) // 2
+    badge_y = badge_center_y - badge.height // 2
+    badge_y = max(top + 8, min(bottom - badge.height - 8, badge_y))
+    canvas.paste(badge, (badge_x, badge_y), badge)
 
 
 def paste_brand_logo(
@@ -391,7 +453,10 @@ def draw_item(draw: ImageDraw.ImageDraw, canvas: Image.Image, row: dict[str, str
         draw.rectangle(image_box, outline=LIGHT_GOLD, width=2)
         draw.multiline_text((image_x + 180, image_top + 130), placeholder_text, font=BODY_FONT, fill=MUTED, align="center", spacing=8)
 
-    return y + max(current_y - y, image_height) + ITEM_GAP
+    item_bottom = y + max(current_y - y, image_height)
+    if is_sold_out(row):
+        apply_sold_out_cell_effect(canvas, (PADDING_X, y, CANVAS_WIDTH - PADDING_X, item_bottom))
+    return item_bottom + ITEM_GAP
 
 
 def poster_height(grouped_rows: dict[str, list[dict[str, str]]]) -> int:
@@ -715,7 +780,14 @@ def draw_editorial_card(
             draw.text((right_x, line_y + line_index * line_height), line, font=EDITORIAL_DETAIL_FONT, fill="#5e584e")
         line_y += slot_height
 
-    return line_y - y + 8
+    card_height = line_y - y + 8
+    if is_sold_out(row):
+        apply_sold_out_cell_effect(
+            canvas,
+            (x, y, x + card_width, y + card_height),
+            badge_center_y_ratio=0.62,
+        )
+    return card_height
 
 
 def create_editorial_grid_poster(excel_path: Path, output_path: Path) -> Path:
@@ -870,7 +942,10 @@ def draw_column_item(
             line_y += detail_line_height
         line_y += detail_group_gap
 
-    return max(line_y, image_top + image_size) - y + 18
+    block_height = max(line_y, image_top + image_size) - y + 18
+    if is_sold_out(row):
+        apply_sold_out_cell_effect(canvas, (x, y, x + block_width, y + block_height))
+    return block_height
 
 
 def create_editorial_columns_poster(excel_path: Path, output_path: Path) -> Path:
